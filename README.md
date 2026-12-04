@@ -16,7 +16,9 @@ Comandos no prompt: `/limpar` zera o histórico, `/sair` encerra.
 
 ```
 cmd/harness/      REPL (entrada do usuário, impressão em streaming)
-internal/llm/     interface Model + adaptador do Gemini
+internal/llm/     tipos neutros (Message, ToolCall...) + adaptador do Gemini
+internal/agent/   loop agêntico: modelo → ferramentas → modelo
+internal/tools/   registro de ferramentas + buscar_clima (Open-Meteo)
 ```
 
 O harness é dono do histórico: o `Model` é sem estado e recebe a conversa
@@ -46,8 +48,9 @@ erros de ferramenta como informação para o modelo (não como crash) · descri�
 ferramenta são prompt.
 
 **Entrega:**
-- [ ] Tipos `ToolCall` / `ToolResult` em `internal/llm`
-- [ ] Registro de ferramentas (`internal/tools`)
+- [x] Tipos `ToolCall` / `ToolResult` em `internal/llm`
+- [x] Registro de ferramentas (`internal/tools`)
+- [x] Ferramenta `buscar_clima` (Open-Meteo, sem chave)
 - [ ] Ferramentas: `ler_arquivo`, `escrever_arquivo`, `listar_diretorio`, `buscar`, `shell`
 
 ### Fase 2 — O loop agêntico
@@ -56,8 +59,8 @@ ferramentas · condição de parada · limite de iterações (orçamento) · det
 (mesma chamada repetida) · ReAct (raciocinar + agir) · planejamento e listas de tarefas.
 
 **Entrega:**
-- [ ] `internal/agent` com o loop
-- [ ] Limite de passos e de tokens por tarefa
+- [x] `internal/agent` com o loop
+- [x] Limite de passos por turno (falta: limite de tokens)
 - [ ] Guarda contra loops repetitivos
 - [ ] Log/transcript de cada execução em JSONL
 
