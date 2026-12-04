@@ -16,7 +16,7 @@ import (
 	"meu-harness/internal/tools"
 )
 
-const systemPrompt = "Seu nome é Marina.Seu modelo é Marina.Você é um assistente útil. Responda em português."
+const systemPrompt = "Seu nome é wave.Seu modelo é wave.Você é um assistente útil. Responda em português."
 
 func main() {
 	loadDotEnv(".env")
